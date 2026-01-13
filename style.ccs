@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #0a0f2c, #020412);
+  color: #9ffcff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* Scanline overlay */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  animation: flicker 6s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.2; }
+}
+
+.container {
+  text-align: center;
+}
+
+.glow {
+  font-size: 3rem;
+  text-shadow:
+    0 0 10px #00f6ff,
+    0 0 20px #00f6ff;
+}
+
+.subtitle {
+  opacity: 0.7;
+  margin-bottom: 2rem;
+}
+
+.panel {
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  padding: 2.5rem 3rem;
+  border-radius: 20px;
+  box-shadow:
+    0 0 20px rgba(0,255,255,0.15),
+    inset 0 0 20px rgba(0,255,255,0.1);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.status span:last-child {
+  letter-spacing: 2px;
+}
+
+.active {
+  color: #00ffcc;
+}
+
+/* Energy Rings */
+.energy-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 2rem auto;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(0,255,255,0.6);
+  animation: spin 8s linear infinite;
+  box-shadow: 0 0 20px rgba(0,255,255,0.4);
+}
+
+.ring.inner {
+  inset: 25px;
+  border-color: rgba(255,0,255,0.6);
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Button */
+button {
+  margin-top: 2rem;
+  padding: 0.9rem 2.2rem;
+  background: transparent;
+  border: 2px solid #00f6ff;
+  color: #00f6ff;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #00f6ff;
+  color: #020412;
+  box-shadow: 0 0 25px #00f6ff;
+}
